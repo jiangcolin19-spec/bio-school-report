@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物学专业选校分析报告 · 五校九方向</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Noto Sans SC', sans-serif; background: #f7f4ee; min-height: 100vh; display: flex; flex-direction: column; }
+.header { background: #1a2744; padding: 52px 40px 44px; position: relative; overflow: hidden; }
+.header::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.012) 40px, rgba(255,255,255,.012) 41px); }
+.header-inner { max-width: 860px; margin: 0 auto; position: relative; }
+.eyebrow { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #c9a84c; margin-bottom: 16px; }
+.header h1 { font-family: 'Noto Serif SC', serif; font-size: clamp(24px, 4vw, 36px); font-weight: 700; color: #fff; line-height: 1.25; margin-bottom: 12px; }
+.header h1 span { color: #e8c97a; }
+.header-sub { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 28px; line-height: 1.6; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 5px 12px; font-size: 12px; color: rgba(255,255,255,.65); }
+.chip b { color: #e8c97a; font-weight: 500; }
+.main { max-width: 860px; margin: 0 auto; padding: 48px 40px 64px; flex: 1; width: 100%; }
+.section-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #888780; margin-bottom: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 40px; }
+.card { background: #fff; border: 1px solid #ede9e0; border-radius: 16px; padding: 28px 28px 24px; text-decoration: none; display: block; transition: box-shadow .2s, transform .15s; }
+.card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); transform: translateY(-2px); }
+.card.c1 { border-color: #0d7a5c; border-width: 2px; }
+.card.c2 { border-color: #5b4fcf; border-width: 2px; }
+.card-badge { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 3px 10px; border-radius: 20px; margin-bottom: 14px; font-family: 'DM Mono', monospace; letter-spacing: .04em; }
+.card.c1 .card-badge { background: #d1fae5; color: #065f46; }
+.card.c2 .card-badge { background: #ede8fd; color: #3730a3; }
+.card-title { font-family: 'Noto Serif SC', serif; font-size: 18px; font-weight: 700; color: #1a2744; margin-bottom: 4px; line-height: 1.3; }
+.card-subtitle { font-size: 11.5px; color: #9ca3af; margin-bottom: 10px; font-family: 'DM Mono', monospace; }
+.card-desc { font-size: 13px; color: #6b7280; line-height: 1.7; margin-bottom: 20px; }
+.weights { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.w-row { display: flex; align-items: center; gap: 8px; }
+.w-name { font-size: 11.5px; color: #6b7280; flex: 1; }
+.w-bar-bg { width: 80px; height: 4px; background: #f3f4f6; border-radius: 2px; overflow: hidden; }
+.w-bar-fill { height: 4px; border-radius: 2px; }
+.w-pct { font-family: 'DM Mono', monospace; font-size: 11px; font-weight: 500; width: 28px; text-align: right; }
+.card-cta { display: flex; align-items: center; justify-content: space-between; padding-top: 16px; border-top: 1px solid #f3f4f6; }
+.cta-text { font-size: 13px; font-weight: 500; }
+.card.c1 .cta-text { color: #065f46; }
+.card.c2 .cta-text { color: #3730a3; }
+.cta-arrow { font-size: 18px; transition: transform .2s; }
+.card:hover .cta-arrow { transform: translateX(4px); }
+.card.c1 .cta-arrow { color: #0d7a5c; }
+.card.c2 .cta-arrow { color: #5b4fcf; }
+.compare-section { margin-bottom: 40px; }
+.compare-title { font-family: 'Noto Serif SC', serif; font-size: 16px; font-weight: 700; color: #1a2744; margin-bottom: 14px; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.compare-table th { background: #1a2744; color: #fff; padding: 9px 14px; text-align: left; font-weight: 500; font-size: 11.5px; }
+.compare-table th:first-child { border-radius: 8px 0 0 0; }
+.compare-table th:last-child  { border-radius: 0 8px 0 0; }
+.compare-table td { padding: 9px 14px; border-bottom: 1px solid #f3f4f6; background: #fff; color: #4a5168; vertical-align: middle; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+.compare-table tr:last-child td:last-child  { border-radius: 0 0 8px 0; }
+.compare-table tr:nth-child(even) td { background: #fafaf8; }
+.dir-name { font-weight: 600; color: #1a2744; }
+.school-name { font-weight: 700; }
+.s-ucsd { color: #3730a3; } .s-ucb { color: #1e40af; } .s-ic { color: #065f46; } .s-ucla { color: #78350f; }
+.score-val { font-family: 'DM Mono', monospace; font-size: 12px; font-weight: 500; }
+.about { background: #fff; border: 1px solid #ede9e0; border-radius: 12px; padding: 20px 24px; }
+.about-title { font-size: 13px; font-weight: 600; color: #1a2744; margin-bottom: 8px; }
+.about-body { font-size: 12px; color: #6b7280; line-height: 1.75; }
+.footer { background: #1a2744; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.footer-note { font-size: 11px; color: rgba(255,255,255,.35); }
+.footer-brand { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #c9a84c; }
+@media (max-width: 640px) {
+  .header { padding: 36px 20px 32px; }
+  .main   { padding: 32px 20px 48px; }
+  .cards  { grid-template-columns: 1fr; }
+  .footer { padding: 18px 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <p class="eyebrow">University Selection Report · 2025</p>
+    <h1>生物学专业<span>选校分析报告</span></h1>
+    <p class="header-sub">Imperial College · HKU · UCLA · UCB · UCSD<br>9大细分方向 · 五维度加权评分 · 科研与产业生态全景</p>
+    <div class="chips">
+      <span class="chip">目标：<b>生物技术研究与产品化</b></span>
+      <span class="chip">深造：<b>本科后读研/读博</b></span>
+      <span class="chip">就业地点：<b>美/英/港/内地均可</b></span>
+      <span class="chip">治安：<b>重视学校所在地安全</b></span>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <p class="section-label">选择权重版本查看完整报告</p>
+
+  <div class="cards">
+
+    <!-- 权重一：重大学综合排名 -->
+    <a class="card c1" href="weight1.html">
+      <span class="card-badge">权重一</span>
+      <div class="card-title">重大学综合排名</div>
+      <div class="card-subtitle">五维度均等权重 · 各20%</div>
+      <div class="card-desc">五个评估维度完全均等，全球品牌灵活性与专业学术实力同等重要。更看重学校综合声誉与全球就业灵活性的学生适合参考此版本。</div>
+      <div class="weights">
+        <div class="w-row"><span class="w-name">专业学术实力</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#7c6fe0"></div></div><span class="w-pct" style="color:#7c6fe0">20%</span></div>
+        <div class="w-row"><span class="w-name">本科科研机会</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#3b7dd8"></div></div><span class="w-pct" style="color:#3b7dd8">20%</span></div>
+        <div class="w-row"><span class="w-name">PhD深造通道</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#1e3a8a"></div></div><span class="w-pct" style="color:#1e3a8a">20%</span></div>
+        <div class="w-row"><span class="w-name">产业/就业连接</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#1a7a5c"></div></div><span class="w-pct" style="color:#1a7a5c">20%</span></div>
+        <div class="w-row"><span class="w-name">全球品牌灵活性</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#c09020"></div></div><span class="w-pct" style="color:#c09020">20%</span></div>
+      </div>
+      <div class="card-cta"><span class="cta-text">查看权重一报告</span><span class="cta-arrow">→</span></div>
+    </a>
+
+    <!-- 权重二：重生物学专业实力 -->
+    <a class="card c2" href="weight2.html">
+      <span class="card-badge">权重二</span>
+      <div class="card-title">重生物学专业实力</div>
+      <div class="card-subtitle">学术25% · 科研25% · PhD20% · 产业20% · 品牌10%</div>
+      <div class="card-desc">侧重专业学术实力与本科科研机会，全球品牌权重较低。明确以生物学科研深耕与产业就业为目标的学生适合参考此版本。</div>
+      <div class="weights">
+        <div class="w-row"><span class="w-name">专业学术实力</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:100%;background:#7c6fe0"></div></div><span class="w-pct" style="color:#7c6fe0">25%</span></div>
+        <div class="w-row"><span class="w-name">本科科研机会</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:100%;background:#3b7dd8"></div></div><span class="w-pct" style="color:#3b7dd8">25%</span></div>
+        <div class="w-row"><span class="w-name">PhD深造通道</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#1e3a8a"></div></div><span class="w-pct" style="color:#1e3a8a">20%</span></div>
+        <div class="w-row"><span class="w-name">产业/就业连接</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:80%;background:#1a7a5c"></div></div><span class="w-pct" style="color:#1a7a5c">20%</span></div>
+        <div class="w-row"><span class="w-name">全球品牌灵活性</span><div class="w-bar-bg"><div class="w-bar-fill" style="width:40%;background:#c09020"></div></div><span class="w-pct" style="color:#c09020">10%</span></div>
+      </div>
+      <div class="card-cta"><span class="cta-text">查看权重二报告</span><span class="cta-arrow">→</span></div>
+    </a>
+
+  </div>
+
+  <div class="compare-section">
+    <p class="compare-title">两套权重下的首选结论对比</p>
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>专业方向</th>
+          <th>权重一首选（均等20%）</th>
+          <th>权重二首选（专业实力）</th>
+          <th>变化说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="dir-name">分子与细胞生物学</td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.16</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.34</span></td><td>排名不变，IC均为第2</td></tr>
+        <tr><td class="dir-name">神经科学</td><td><span class="school-name s-ucsd">UCSD</span>/<span class="school-name s-ucla">UCLA</span> <span class="score-val">9.06</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.23</span></td><td>权重一下完全并列</td></tr>
+        <tr><td class="dir-name">生物信息学</td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.28</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.48</span></td><td>排名不变，优势收窄</td></tr>
+        <tr><td class="dir-name">合成生物学</td><td><span class="school-name s-ucb">UCB</span> <span class="score-val">9.28</span></td><td><span class="school-name s-ucb">UCB</span> <span class="score-val">9.35</span></td><td>排名不变，IC大幅追近</td></tr>
+        <tr><td class="dir-name">生物化学</td><td><span class="school-name s-ic">Imperial</span> <span class="score-val">9.08</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.17</span></td><td>权重一下IC夺冠</td></tr>
+        <tr><td class="dir-name">免疫学</td><td><span class="school-name s-ucla">UCLA</span> <span class="score-val">9.16</span></td><td><span class="school-name s-ucla">UCLA</span> <span class="score-val">9.23</span></td><td>排名不变，IC均升第2</td></tr>
+        <tr><td class="dir-name">遗传学与基因组学</td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.26</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">9.46</span></td><td>排名不变，IC超UCB升第2</td></tr>
+        <tr><td class="dir-name">微生物学</td><td><span class="school-name s-ic">Imperial</span> <span class="score-val">8.98</span></td><td><span class="school-name s-ucsd">UCSD</span> <span class="score-val">8.89</span></td><td>权重一下IC夺冠</td></tr>
+        <tr><td class="dir-name">再生医学</td><td><span class="school-name s-ic">Imperial</span> <span class="score-val">9.14</span></td><td><span class="school-name s-ucla">UCLA</span> <span class="score-val">9.10</span></td><td>权重一下IC夺冠</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="about">
+    <p class="about-title">关于本报告</p>
+    <p class="about-body">本报告评分基于公开学术资料、院校官方信息及行业观察综合评估，仅供参考。实际选校决策请结合个人情况、最新招生政策及到校实地了解。评分不代表学校综合排名，仅反映特定专业方向与个人条件下的相对优势。</p>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p class="footer-note">Bio School Selection Report · Imperial College · HKU · UCLA · UCB · UCSD</p>
+  <p class="footer-brand">2025</p>
+</div>
+
+</body>
+</html>

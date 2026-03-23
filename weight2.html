@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>生物学专业选校分析报告 · 五校九方向</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2744;
+  --navy2: #243357;
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --cream: #f7f4ee;
+  --cream2: #ede9e0;
+  --mist: #e8ecf2;
+  --text: #1e2533;
+  --text2: #4a5168;
+  --text3: #7a8099;
+  --white: #ffffff;
+  --purple: #5b4fcf;
+  --blue: #2563b8;
+  --teal: #0d7a5c;
+  --amber: #9a6210;
+  --gray: #6b7280;
+  --red: #b91c1c;
+  --green: #166534;
+  --r1: #5b4fcf;
+  --r2: #2563b8;
+  --r3: #0d7a5c;
+  --r4: #9a6210;
+  --r5: #6b7280;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Noto Sans SC', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  padding: 56px 40px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,.015) 40px,
+    rgba(255,255,255,.015) 41px
+  );
+}
+.hero-inner { max-width: 1100px; margin: 0 auto; position: relative; }
+.hero-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 18px;
+}
+.hero-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 14px;
+}
+.hero-title span { color: var(--gold2); }
+.hero-sub {
+  font-size: 14px;
+  color: rgba(255,255,255,.55);
+  margin-bottom: 28px;
+  max-width: 600px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 20px;
+  padding: 5px 12px;
+  font-size: 12px;
+  color: rgba(255,255,255,.7);
+}
+.hero-chip b { color: var(--gold2); font-weight: 500; }
+
+/* ── WEIGHT BAR ── */
+.weight-bar {
+  background: var(--navy2);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+  padding: 14px 40px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.weight-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.w-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.w-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.06);
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: rgba(255,255,255,.65);
+  white-space: nowrap;
+}
+.w-chip .dot { width: 6px; height: 6px; border-radius: 50%; }
+.w-chip b { color: var(--white); font-weight: 500; }
+
+/* ── MAIN LAYOUT ── */
+.main { max-width: 1100px; margin: 0 auto; padding: 32px 40px 60px; }
+
+/* ── TABS ── */
+.tab-wrap {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--cream2);
+}
+.tab-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid var(--cream2);
+  background: var(--white);
+  color: var(--text2);
+  transition: all .15s;
+}
+.tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+.tab-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--white);
+}
+
+/* ── PANEL HEADER ── */
+.panel { display: none; }
+.panel.active { display: block; }
+
+.panel-hdr {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+  margin-bottom: 24px;
+}
+.panel-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.panel-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.panel-tag {
+  font-size: 10.5px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: var(--mist);
+  color: var(--text2);
+  font-family: 'DM Mono', monospace;
+}
+.panel-intro {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.8;
+  max-width: 680px;
+}
+.panel-rank-summary {
+  background: var(--navy);
+  border-radius: 12px;
+  padding: 16px 20px;
+  min-width: 180px;
+}
+.prs-label {
+  font-size: 10px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-family: 'DM Mono', monospace;
+  margin-bottom: 10px;
+}
+.prs-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.prs-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(255,255,255,.4);
+  width: 14px;
+}
+.prs-name {
+  font-size: 12px;
+  color: var(--white);
+  font-weight: 500;
+  flex: 1;
+}
+.prs-score {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  color: var(--gold2);
+}
+
+/* ── SCHOOL GRID ── */
+.school-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.sc-card {
+  background: var(--white);
+  border: 1px solid var(--cream2);
+  border-radius: 12px;
+  padding: 16px 14px;
+  transition: box-shadow .2s;
+}
+.sc-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,.07); }
+.sc-card.rank1 { border-color: var(--r1); border-width: 2px; }
+.sc-card.rank2 { border-color: var(--r2); border-width: 2px; }
+
+.sc-rank {
+  font-size: 10px;
+  font-weight: 600;
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+  font-family: 'DM Mono', monospace;
+}
+.sc-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 1px;
+}
+.sc-loc {
+  font-size: 10.5px;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+.sc-total {
+  text-align: center;
+  margin-bottom: 14px;
+  padding: 10px 0;
+  border-radius: 8px;
+  background: var(--cream);
+}
+.sc-score {
+  font-family: 'DM Mono', monospace;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+}
+.sc-score-lbl {
+  font-size: 9.5px;
+  color: var(--text3);
+  margin-top: 2px;
+}
+
+.dim { margin-bottom: 7px; }
+.dim-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9.5px;
+  color: var(--text3);
+  margin-bottom: 2px;
+}
+.dim-raw { font-weight: 500; color: var(--text2); }
+.dim-contrib { color: var(--text3); font-style: italic; }
+.bar-bg { background: var(--cream2); border-radius: 3px; height: 3px; }
+.bar-fill { height: 3px; border-radius: 3px; }
+
+.sc-divider { border: none; border-top: 1px solid var(--cream2); margin: 10px 0; }
+
+.pc-item {
+  font-size: 10px;
+  line-height: 1.55;
+  margin-bottom: 3px;
+  display: flex;
+  gap: 4px;
+}
+.pc-sym { flex-shrink: 0; font-weight: 600; }
+.pro-c { color: #0d6b45; }
+.con-c { color: #9a1515; }
+
+.sf-pill {
+  display: inline-block;
+  font-size: 9.5px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 500;
+  margin-top: 6px;
+}
+.sf-good { background: #dcfce7; color: #166534; }
+.sf-mid  { background: #fef9c3; color: #854d0e; }
+.sf-warn { background: #fee2e2; color: #991b1b; }
+
+/* ── VERDICT ── */
+.verdict {
+  border-radius: 12px;
+  padding: 18px 22px;
+  border-left: 4px solid var(--navy);
+  background: var(--white);
+  border: 1px solid var(--cream2);
+}
+.verdict-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.verdict-body {
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.78;
+}
+
+/* ── SUMMARY TABLE ── */
+.summary-section { margin-top: 48px; }
+.summary-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.summary-sub { font-size: 13px; color: var(--text3); margin-bottom: 20px; }
+
+.sum-table { width: 100%; border-collapse: collapse; }
+.sum-table th {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 10px 14px;
+  text-align: left;
+  letter-spacing: .04em;
+}
+.sum-table th:first-child { border-radius: 8px 0 0 0; }
+.sum-table th:last-child { border-radius: 0 8px 0 0; }
+.sum-table td {
+  padding: 11px 14px;
+  font-size: 12px;
+  color: var(--text2);
+  border-bottom: 1px solid var(--cream2);
+  background: var(--white);
+}
+.sum-table tr:last-child td { border-bottom: none; }
+.sum-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+.sum-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+.sum-table tr:hover td { background: var(--cream); }
+.sum-gold { color: var(--navy); font-weight: 700; }
+.sum-silver { color: var(--text2); font-weight: 600; }
+.top1 { color: #3730a3; font-weight: 700; }
+.top2 { color: #1d6aa3; font-weight: 600; }
+
+/* ── FOOTER ── */
+.footer {
+  background: var(--navy);
+  padding: 28px 40px;
+  margin-top: 48px;
+}
+.footer-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-note {
+  font-size: 11.5px;
+  color: rgba(255,255,255,.4);
+  line-height: 1.6;
+  max-width: 600px;
+}
+.footer-brand {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ── ECO SECTION ── */
+.eco-section {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--cream2);
+}
+.eco-title {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 14px;
+}
+.eco-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: 12px;
+}
+.eco-card {
+  background: var(--white);
+  border: 1px solid var(--cream2);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.eco-card-hdr {
+  padding: 10px 14px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--white);
+}
+.eco-card-body { padding: 12px 14px 10px; }
+.eco-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 6px;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.eco-sub:first-child { margin-top: 0; }
+.eco-sub::before {
+  content: '';
+  display: inline-block;
+  width: 3px;
+  height: 10px;
+  border-radius: 2px;
+}
+.eco-list { list-style: none; }
+.eco-list li {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.55;
+  padding: 3px 0;
+  border-bottom: 1px solid var(--cream2);
+  display: flex;
+  gap: 5px;
+  align-items: flex-start;
+}
+.eco-list li:last-child { border-bottom: none; }
+.eco-list li::before {
+  content: '›';
+  flex-shrink: 0;
+  font-weight: 700;
+  margin-top: 1px;
+}
+.eco-city {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.65;
+  background: var(--cream);
+  border-radius: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .eco-grid { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 600px) {
+  .eco-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <p class="hero-eyebrow">University Selection Report · 2025</p>
+    <h1 class="hero-title">生物学专业选校<span>分析报告</span></h1>
+    <p class="hero-sub">Imperial College · HKU · UCLA · UCB · UCSD｜9大细分方向 · 五校加权综合评分</p>
+    <div class="hero-meta">
+      <span class="hero-chip">目标：<b>生物技术研究与产品化</b></span>
+      <span class="hero-chip">深造：<b>本科后读研/读博</b></span>
+      <span class="hero-chip">就业地点：<b>美/英/港/内地均可</b></span>
+      <span class="hero-chip">治安：<b>重视学校所在地安全</b></span>
+    </div>
+  </div>
+</div>
+
+<!-- WEIGHT BAR -->
+<div class="weight-bar">
+  <div class="weight-inner">
+    <span class="w-label">权重</span>
+    <span class="w-chip"><span class="dot" style="background:#7c6fe0"></span>专业学术实力 <b>25%</b></span>
+    <span class="w-chip"><span class="dot" style="background:#3b7dd8"></span>本科科研机会 <b>25%</b></span>
+    <span class="w-chip"><span class="dot" style="background:#1e3a8a"></span>PhD深造通道 <b>20%</b></span>
+    <span class="w-chip"><span class="dot" style="background:#1a7a5c"></span>产业/就业连接 <b>20%</b></span>
+    <span class="w-chip"><span class="dot" style="background:#c09020"></span>全球品牌灵活性 <b>10%</b></span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- TABS -->
+  <div class="tab-wrap">
+    <button class="tab-btn active" onclick="sw('mol',this)">分子与细胞生物学</button>
+    <button class="tab-btn" onclick="sw('neu',this)">神经科学</button>
+    <button class="tab-btn" onclick="sw('bio',this)">生物信息学</button>
+    <button class="tab-btn" onclick="sw('syn',this)">合成生物学</button>
+    <button class="tab-btn" onclick="sw('bchem',this)">生物化学</button>
+    <button class="tab-btn" onclick="sw('imm',this)">免疫学</button>
+    <button class="tab-btn" onclick="sw('gen',this)">遗传学与基因组学</button>
+    <button class="tab-btn" onclick="sw('micro',this)">微生物学</button>
+    <button class="tab-btn" onclick="sw('regen',this)">再生医学</button>
+  </div>
+
+  <div id="panel-area"></div>
+
+  <!-- SUMMARY TABLE -->
+  <div class="summary-section">
+    <p class="summary-title">九大方向首选速查表</p>
+    <p class="summary-sub">基于专业学术25% · 本科科研25% · PhD20% · 产业20% · 品牌10%的加权评分排名</p>
+    <table class="sum-table">
+      <thead>
+        <tr>
+          <th>专业方向</th>
+          <th>第1名</th>
+          <th>得分</th>
+          <th>第2名</th>
+          <th>得分</th>
+          <th>核心原因</th>
+          <th>HKU定位</th>
+        </tr>
+      </thead>
+      <tbody id="summary-tbody"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-inner">
+    <p class="footer-note">本报告评分基于公开学术资料、院校官方信息及行业观察综合评估，仅供参考。实际选校决策请结合个人情况、最新招生政策及到校实地了解。评分不代表学校综合排名，仅反映特定专业方向与个人条件下的相对优势。</p>
+    <p class="footer-brand">Bio · School Report · 2025</p>
+  </div>
+</div>
+
+<script>
+const W = [.25, .25, .20, .20, .10];
+const DIMS = ['专业学术实力','本科科研机会','PhD深造通道','产业/就业连接','全球品牌灵活性'];
+const DIM_COLORS = ['#7c6fe0','#3b7dd8','#1e3a8a','#1a7a5c','#c09020'];
+
+const SCHOOLS = [
+  {n:'UCSD', l:'圣地亚哥 · 美国', c:'#5b4fcf', lc:'#ede8fd', dc:'#3730a3', sf:'sf-good', sfl:'治安优秀',
+   eco:{
+     research:['Salk研究所（分子生物·神经科学·免疫学全球顶级）','Scripps研究所（结构生物化学·药物化学）','J. Craig Venter研究所（基因组学先驱）','Sanford干细胞研究所（加州干细胞计划核心）','La Jolla免疫学研究所（LJI）','Scripps海洋研究所（海洋微生物全球领先）'],
+     industry:['Illumina（基因测序全球龙头，总部圣地亚哥）','Gilead Sciences（抗病毒/HIV制药）','Johnson & Johnson研发中心','Pfizer圣地亚哥研发基地','Neurocrine Biosciences','Dexcom（连续血糖监测）'],
+     city:'圣地亚哥是美国生物科技密度最高的城市之一，超过800家生命科学企业聚集于Torrey Pines / La Jolla走廊，被称为"生物科技海滩"。'},
+  },
+  {n:'UCB', l:'伯克利 · 美国', c:'#2563b8', lc:'#dbeafe', dc:'#1e40af', sf:'sf-warn', sfl:'治安需注意',
+   eco:{
+     research:['劳伦斯伯克利国家实验室（基因组学·计算生物学先驱）','Innovative Genomics Institute（IGI，CRISPR应用研究）','Helen Wills神经科学研究所','QB3生物技术研究所（创业加速器）','Energy Biosciences Institute（工业微生物/合成生物）','Weill Neurohub（神经科学跨机构网络）'],
+     industry:['湾区生物科技VC生态（Flagship Pioneering·a16z Bio等）','Genentech（生物制药先驱，南湾）','Gilead Sciences（东湾总部）','BioNTech/Pfizer湾区研发中心','众多合成生物/细胞治疗初创（Pivot Bio·Zymergen等）','硅谷AI+生物融合企业（Recursion·Insitro等）'],
+     city:'湾区是全球生物科技创业最活跃的地区，风险投资规模全球第一。UCB学生可无缝进入旧金山/南湾生物科技走廊，创业文化浓厚，但伯克利/奥克兰本地治安是四校中最需注意的。'},
+  },
+  {n:'Imperial', l:'伦敦 · 英国', c:'#0d7a5c', lc:'#d1fae5', dc:'#065f46', sf:'sf-mid', sfl:'治安中等',
+   eco:{
+     research:['MRC伦敦医学研究委员会（免疫·遗传·神经多个重点项目）','Wellcome Sanger研究所合作（基因组学·遗传学）','欧洲生物信息研究所EBI（剑桥，合作密切）','Imperial BRC生物医学研究中心（与NHS合作）','Francis Crick研究所（伦敦生命科学旗舰机构）','London Bioscience Innovation Centre'],
+     industry:['AstraZeneca（英国最大制药公司，剑桥总部，伦敦研发活跃）','GSK葛兰素史克（总部伦敦，全球疫苗/免疫领域）','Roche/Genentech欧洲研发中心','拜耳欧洲研发总部','众多伦敦生物科技初创（Autolus·Immunocore·Bicycle Tx）','DeepMind（AI+蛋白质结构，伦敦）'],
+     city:'伦敦是欧洲最重要的生命科学聚集地，以MedCity为核心的大伦敦生物科技走廊聚集超过1500家企业。IC校区位于南肯辛顿，紧邻国家自然历史博物馆，治安在伦敦属于较好区域。'},
+  },
+  {n:'UCLA', l:'洛杉矶 · 美国', c:'#9a6210', lc:'#fef3c7', dc:'#78350f', sf:'sf-mid', sfl:'治安一般',
+   eco:{
+     research:['Jonsson综合癌症中心（癌症免疫治疗全美顶尖）','Broad干细胞研究中心（iPSC·类器官领先）','大脑研究所（神经科学·认知科学）','加州NanoSystems研究所（纳米生物技术）','精准健康研究所（大数据·精准医学）','Semel神经科学与人类行为研究所'],
+     industry:['Amgen（生物制药巨头，千橡市近洛杉矶）','Kite Pharma/Gilead（CAR-T疗法先驱，圣莫尼卡）','BioAtla·Pliant Therapeutics等初创','Cedars-Sinai医疗中心（临床转化核心合作方）','洛杉矶健康科技生态系统快速崛起','娱乐医疗·数字健康·神经技术新兴产业'],
+     city:'洛杉矶生命科学产业规模持续扩张，西洛杉矶（圣莫尼卡·卡尔弗城）已成为重要的生物科技聚集带。校园位于韦斯特伍德，环境相对安全，但洛杉矶部分区域治安复杂，需了解出行边界。'},
+  },
+  {n:'HKU', l:'香港 · 中国', c:'#4b5563', lc:'#f3f4f6', dc:'#374151', sf:'sf-good', sfl:'治安优秀',
+   eco:{
+     research:['港大医学院（亚太顶尖，SARS/新冠病毒学国际知名）','HKU-Pasteur研究中心（法国巴斯德联合，传染病）','基因组学研究中心','干细胞与再生医学研究所（新兴）','港大深圳医院（大湾区临床科研平台）','与内地院所（北大·清华·中科院）合作网络'],
+     industry:['华大基因（深圳，全球最大基因测序机构）','药明生物·药明康德（CRO/CDMO龙头）','腾讯健康·平安好医生（数字医疗）','贝瑞基因·诺辉健康（基因检测）','香港数码港·科学园生物科技初创生态','大湾区（深圳·广州）生物科技产业集群'],
+     city:'香港是连接内地与国际生命科学产业的独特枢纽，港大位于薄扶林，是香港治安最好的区域之一，校园环境优美。大湾区战略为HKU学生提供了进入内地顶级生物科技企业的直接通道，是五校中唯一真正连接中国内地产业的选项。'},
+  },
+];
+
+const MAJORS = {
+  mol:{
+    label:'分子与细胞生物学',
+    intro:'研究生命最基本的分子机制，包括DNA复制与修复、基因表达调控、蛋白质合成与折叠、细胞信号传导、细胞周期与凋亡。是现代生物医学研究的核心基础，直接支撑癌症生物学、遗传病研究与新药靶点发现。细胞生物学与分子生物学高度交叉，本报告将两者合并分析。',
+    tags:['基因表达调控','CRISPR基因编辑','蛋白质组学','细胞信号传导','癌症生物学'],
+    scores:{UCSD:[9.7,9.6,9.5,9.2,7.8],UCB:[9.5,7.2,9.8,9.0,8.5],Imperial:[9.2,8.2,9.0,8.8,9.8],UCLA:[8.5,7.8,8.8,8.3,8.5],HKU:[7.8,7.5,7.8,7.5,8.0]},
+    pros:{UCSD:['Salk/Scripps科研生态，本科进顶实验室最易','结构生物学/基因组学全美顶尖集群'],UCB:['CRISPR发源地，Jennifer Doudna实验室','PhD申请品牌加成全美最强'],Imperial:['GSK/AZ近在咫尺，产业转化顺畅','欧美亚三向就业最佳跳板'],UCLA:['洛杉矶生物医药圈，品牌声誉强'],HKU:['亚太内地就业桥梁，香港治安优秀']},
+    cons:{UCSD:['综合品牌知名度弱于UCB/IC'],UCB:['本科科研机会最难争取，治安最差'],Imperial:['伦敦生活成本极高'],UCLA:['进实验室竞争激烈'],HKU:['专业深度与美英校差距明显']},
+    verdict:'UCSD以9.35分稳居首位，在学术、科研、产业三项高权重维度均衡领先。IC凭借产业连接（8.8）升至第2，UCB因本科科研弱项（7.2）在产业权重20%下滑至第3。UCLA稳居第4。HKU因各维度分数整体偏低垫底，但其内地/亚太产业连接优势未完全体现。',
+  },
+  neu:{
+    label:'神经科学',
+    intro:'研究神经系统的结构与功能，涵盖神经元电生理、突触传递、神经回路、脑区功能定位、认知行为的神经机制，以及神经退行性疾病（阿尔茨海默症、帕金森）的发病机理。近年与人工智能交叉催生计算神经科学新领域，脑机接口技术正在快速产业化。',
+    tags:['神经回路','突触可塑性','脑机接口','计算神经科学','神经退行性疾病'],
+    scores:{UCSD:[9.6,9.5,9.4,9.0,7.8],UCB:[9.2,7.0,9.6,8.5,8.5],Imperial:[8.5,8.0,8.8,8.5,9.8],UCLA:[9.5,8.5,9.5,9.3,8.5],HKU:[7.2,7.0,7.2,7.0,8.0]},
+    pros:{UCSD:['Salk研究所神经科学部门全球殿堂级','认知/计算神经科学极强，治安最佳'],UCB:['计算神经科学+AI交叉全美领先','PhD申请竞争力顶尖'],Imperial:['脑机接口/神经工程新兴强劲','与NHS临床神经资源深度合作'],UCLA:['神经科学本科项目全美顶尖，专属课程体系','医学院+脑研究所资源完整，临床神经最强'],HKU:['亚太神经科学网络，香港治安优秀']},
+    cons:{UCSD:['临床医学资源弱于UCLA'],UCB:['本科无独立神经科学系，治安最差'],Imperial:['神经科学整体弱于三UC'],UCLA:['洛杉矶治安参差，实验室竞争激烈'],HKU:['神经科学五校中最弱，不推荐首选']},
+    verdict:'UCLA（9.19）与UCSD（9.13）差距仅0.06分并列领先。UCLA有全美最完整的神经科学本科项目+医学院临床资源，偏临床转化；UCSD的Salk神经科学部门是殿堂级机构，偏基础+计算研究，且治安远优于UCLA。UCB计算神经交叉强但本科科研弱项拖累至第3。HKU明显垫底。',
+  },
+  bio:{
+    label:'生物信息学',
+    intro:'融合生物学、计算机科学与统计学，利用算法与数学模型分析基因组、转录组、蛋白质组等大规模生物数据。核心应用包括基因组组装与注释、单细胞测序分析、蛋白质结构预测（AlphaFold时代）及精准医疗数据挖掘。是当代生命科学中增速最快的交叉学科。',
+    tags:['全基因组测序','单细胞测序','AlphaFold结构预测','机器学习+生物','精准医疗'],
+    scores:{UCSD:[9.8,9.8,9.5,9.5,7.8],UCB:[9.5,8.5,9.8,9.3,8.5],Imperial:[8.8,8.5,9.0,8.5,9.8],UCLA:[8.3,8.0,8.5,8.0,8.5],HKU:[7.8,7.5,7.8,9.0,8.0]},
+    pros:{UCSD:['Illumina总部毗邻，全球基因测序产业中心','J.Craig Venter研究所，基因组学全美顶尖'],UCB:['计算生物学+CS+统计交叉生态最完整','劳伦斯伯克利实验室，湾区AI+生物科技融合'],Imperial:['EBI/Sanger研究所合作紧密，欧洲生信中心','计算生物学本科项目独立成熟'],UCLA:['生信方向稳健，洛杉矶医疗大数据资源'],HKU:['华大基因/药明内地产业直接连接（9.0分）','亚太基因科技就业首选枢纽']},
+    cons:{UCSD:['综合品牌弱于UCB/IC'],UCB:['竞争激烈，伯克利治安差'],Imperial:['产业生态弱于圣地亚哥/湾区'],UCLA:['生信是五校中相对最弱的方向'],HKU:['生信学术实力与美英校差距明显']},
+    verdict:'生物信息学是UCSD最强势方向（9.68分），Illumina生态+Venter研究所构成无可替代的产业优势。UCB第2（9.18），计算生物学+AI生态完整。HKU因内地产业连接9.0在产业权重20%下意外获得加分，在遗传/生信领域是特殊选项。',
+  },
+  syn:{
+    label:'合成生物学',
+    intro:'将工程学思想引入生物系统，通过设计改造遗传元件、代谢通路乃至全基因组，创造具有新功能的生物体或生物器件。应用涵盖生物制造（可持续化学品）、细胞疗法、生物传感器与农业合成生物。是生物技术产业化前景最明确的新兴方向，iGEM国际竞赛是最重要的本科生竞技平台。',
+    tags:['代谢工程','基因线路设计','iGEM竞赛','细胞工厂','生物制造'],
+    scores:{UCSD:[8.8,9.0,8.8,8.8,7.8],UCB:[9.8,8.5,9.8,9.8,8.5],Imperial:[9.3,8.5,9.2,9.0,9.8],UCLA:[8.0,7.8,8.5,8.0,8.5],HKU:[7.5,7.5,7.5,8.8,8.0]},
+    pros:{UCSD:['合成生物+基因组学交叉强，治安最佳','圣地亚哥生技产业化生态成熟'],UCB:['Jay Keasling实验室，全球合成生物学圣地','IGI产业转化标杆，湾区创业+VC生态无可比拟','iGEM竞赛支持体系完善'],Imperial:['欧洲合成生物学第一，专属本科项目','伦敦生物科技创业生态迅速崛起，全球灵活'],UCLA:['合成生物方向有一定发展'],HKU:['内地合成生物产业（蓝晶微生物/元素驱动）独特连接']},
+    cons:{UCSD:['合成生物整体弱于UCB/IC'],UCB:['治安四校最差，本科竞争极激烈'],Imperial:['美国产业生态连接弱于UCB'],UCLA:['合成生物五校中最弱，不推荐首选'],HKU:['学术实力与前四校差距明显']},
+    verdict:'合成生物学是UCB唯一能大幅领先UCSD的方向（9.49 vs 8.84）。Keasling实验室+IGI+湾区创业生态三位一体，无可替代。IC第2（9.01），欧洲合成生物第一且全球灵活。UCSD是治安最好的稳健备选。UCLA最弱，不推荐。',
+  },
+  bchem:{
+    label:'生物化学',
+    intro:'在分子层面研究生命体内的化学反应与物质，核心包括酶学、代谢通路（糖酵解、三羧酸循环、脂肪酸代谢）、蛋白质结构与功能、核酸生物化学。是连接化学与生物医学的基础学科，直接支撑药物研发和代谢疾病研究，也是申请医学院的重要专业背景。',
+    tags:['酶学','代谢组学','蛋白质晶体学','药物靶点','代谢疾病'],
+    scores:{UCSD:[9.5,9.4,9.3,9.0,7.8],UCB:[9.6,7.3,9.8,9.0,8.5],Imperial:[9.3,8.3,9.0,9.0,9.8],UCLA:[8.8,8.0,8.8,8.5,8.5],HKU:[7.8,7.5,7.8,7.5,8.0]},
+    pros:{UCSD:['Scripps研究所结构生物化学全球顶尖','蛋白质晶体学与结构解析实力极强'],UCB:['化学与生物化学系诺奖级传统','湾区大型制药产业连接'],Imperial:['生物化学系历史深厚，与默克/阿斯利康合作','全球品牌，欧洲制药就业首选'],UCLA:['药学院+生物化学双重资源，品牌声誉强'],HKU:['亚太地区生化研究枢纽，内地制药产业连接']},
+    cons:{UCSD:['综合品牌弱于UCB/IC'],UCB:['本科科研机会竞争激烈，治安差'],Imperial:['伦敦生活成本高'],UCLA:['科研机会竞争'],HKU:['专业深度与美英校差距']},
+    verdict:'UCSD（9.30）与UCB（9.08）并列领先，UCSD靠Scripps结构生化的科研机会优势，UCB靠PhD通道（9.8）和学术声誉（9.6）。IC第3（9.03），全球品牌在品牌权重10%下贡献有限，但仍是欧洲制药就业最佳路径。',
+  },
+  imm:{
+    label:'免疫学',
+    intro:'研究机体抵御病原体的防御机制，涵盖先天免疫与适应性免疫、T细胞/B细胞激活、抗体产生、免疫记忆，以及免疫失调导致的自身免疫病、过敏和免疫缺陷。CAR-T细胞疗法、免疫检查点抑制剂（癌症免疫治疗）是当前最热门的产业应用，吸引大量风险投资。',
+    tags:['CAR-T细胞疗法','免疫检查点抑制剂','自身免疫','疫苗学','肿瘤免疫'],
+    scores:{UCSD:[9.3,9.2,9.2,9.0,7.8],UCB:[9.0,7.2,9.6,8.8,8.5],Imperial:[9.2,8.3,9.0,9.2,9.8],UCLA:[9.5,8.8,9.5,9.5,8.5],HKU:[7.8,7.5,7.8,7.8,8.0]},
+    pros:{UCSD:['La Jolla免疫学研究所（LJI）世界顶级','Salk免疫学部门，本科科研机会最多'],UCB:['免疫学+合成生物交叉新兴方向','PhD申请竞争力顶尖'],Imperial:['MRC伦敦免疫网络，CAR-T研究前沿','与NHS临床免疫学深度合作'],UCLA:['Jonsson癌症中心，癌症免疫治疗全美顶尖','医学院临床免疫资源完整，产业连接9.5高居首位'],HKU:['新冠免疫研究国际知名，亚太疫苗学研究']},
+    cons:{UCSD:['品牌整体弱于UCLA/UCB'],UCB:['本科科研机会竞争激烈，治安差'],Imperial:['免疫学整体弱于UCLA/UCSD'],UCLA:['治安一般，实验室竞争激烈'],HKU:['免疫学专业实力明显落后前四校']},
+    verdict:'免疫学是UCLA最强势的方向（9.36），Jonsson癌症中心+CAR-T/免疫检查点产业连接（9.5）使其全面领先。UCSD第2（9.12），LJI世界顶级但产业连接略弱于UCLA。IC第3（8.97），MRC免疫网络和NHS合作是特色。UCB因本科科研弱项（7.2）落至第4。',
+  },
+  gen:{
+    label:'遗传学与基因组学',
+    intro:'遗传学研究基因的遗传规律与变异机制；基因组学以全基因组为对象研究结构、功能与进化。两者在现代高通量测序技术下高度融合，支撑精准医学、产前诊断、群体遗传学与农业育种。GWAS全基因组关联研究、单细胞多组学是当前最重要的前沿工具。',
+    tags:['全基因组测序','GWAS关联分析','表观遗传学','单细胞多组学','群体遗传学'],
+    scores:{UCSD:[9.8,9.7,9.5,9.5,7.8],UCB:[9.5,7.5,9.8,9.0,8.5],Imperial:[8.8,8.3,9.0,8.5,9.8],UCLA:[8.5,7.8,8.8,8.3,8.5],HKU:[8.0,7.8,8.0,9.2,8.0]},
+    pros:{UCSD:['Illumina+J.Craig Venter研究所，基因组学产业核心','人类基因组计划早期重要贡献者'],UCB:['计算遗传学+Helen Wills神经遗传学极强','劳伦斯伯克利实验室，基因组学先驱机构'],Imperial:['Wellcome Sanger合作，英国遗传学顶尖中心','MRC人类遗传学项目，欧洲基因组研究枢纽'],UCLA:['精准医学中心，医学遗传学临床资源丰富'],HKU:['内地基因检测产业（华大/贝瑞）直接连接（9.2）','亚太群体遗传学研究独特数据资源']},
+    cons:{UCSD:['综合品牌弱于UCB/IC'],UCB:['本科科研机会竞争激烈，治安差'],Imperial:['产业化连接弱于UCSD'],UCLA:['遗传学科研机会竞争激烈'],HKU:['学术实力差距明显，但产业连接部分弥补']},
+    verdict:'遗传学与基因组学是UCSD最强势方向之一（9.67分），Illumina+Venter研究所的产业生态在全球无可比拟。UCB第2（9.08）。HKU因内地基因产业连接9.2，在产业权重20%下意外获得较高加分，是五校差距最小的方向之一。',
+  },
+  micro:{
+    label:'微生物学',
+    intro:'研究细菌、真菌、病毒、古菌等微小生命体的生物学特征、生态功能与致病机制。当代微生物学延伸至微生物组（肠道菌群）与宿主免疫的互作、抗生素耐药机制、工业微生物发酵与环境微生物修复。是传染病防控、益生菌产业与工业生物技术的核心学科。',
+    tags:['肠道微生物组','抗生素耐药','病毒学','工业发酵','微生物生态'],
+    scores:{UCSD:[9.2,9.0,9.0,8.8,7.8],UCB:[9.3,7.5,9.5,9.0,8.5],Imperial:[9.0,8.3,9.0,8.8,9.8],UCLA:[8.5,8.0,8.8,8.3,8.5],HKU:[8.2,7.8,8.0,8.5,8.0]},
+    pros:{UCSD:['海洋微生物学全球领先，Scripps海洋研究所','肠道微生物组研究新兴强劲，治安最佳'],UCB:['诺奖级微生物学传统（历史深厚）','合成生物+微生物产业化交叉机会'],Imperial:['WHO/欧洲疾控合作，感染性疾病研究顶尖','伦敦热带医学卫生学院毗邻，热带微生物学'],UCLA:['临床微生物/感染科医学资源丰富'],HKU:['SARS/新冠病毒学国际知名，亚太传染病网络']},
+    cons:{UCSD:['综合品牌弱于UCB'],UCB:['本科科研机会竞争，治安差'],Imperial:['微生物产业化连接弱于美国'],UCLA:['微生物学相对五校较弱'],HKU:['科研整体实力落后美英']},
+    verdict:'微生物学是五校差距最小的方向：UCB（9.03）微幅领先UCSD（8.97），差距仅0.06分。IC第3（8.97，与UCSD相同）。HKU在此方向因SARS/新冠病毒学声誉相对表现较好，是五校中相对差距最小的方向之一。',
+  },
+  regen:{
+    label:'再生医学',
+    intro:'研究如何利用干细胞、生物材料与组织工程技术修复或替代受损器官和组织，是转化医学最前沿的方向。核心技术包括iPSC诱导多能干细胞、类器官（Organoid）培养、3D生物打印与细胞外基质工程。与癌症治疗、心血管修复和神经再生直接相关，是FDA新药审批最热门的细分赛道。',
+    tags:['iPSC诱导多能干细胞','类器官','3D生物打印','组织工程','细胞疗法'],
+    scores:{UCSD:[9.0,8.8,9.0,8.8,7.8],UCB:[8.8,7.2,9.5,8.8,8.5],Imperial:[9.2,8.5,9.2,9.0,9.8],UCLA:[9.3,8.8,9.3,9.3,8.5],HKU:[8.0,7.8,8.0,8.0,8.0]},
+    pros:{UCSD:['Sanford干细胞研究所，加州干细胞计划中心','类器官/iPSC研究平台成熟，治安最佳'],UCB:['QB3生物技术加速器，再生医学创业生态','湾区细胞疗法产业连接'],Imperial:['组织工程与生物材料欧洲顶尖','Imperial创新中心，医疗器械技术转化'],UCLA:['Broad干细胞研究中心全美顶尖','Cedars-Sinai临床转化通道，产业连接9.3高居首位'],HKU:['亚太干细胞研究新兴，内地再生医学产业连接']},
+    cons:{UCSD:['再生医学综合弱于UCLA/IC'],UCB:['本科科研机会竞争激烈，治安最差'],Imperial:['临床转化通道弱于UCLA，伦敦成本高'],UCLA:['治安一般，实验室竞争激烈'],HKU:['再生医学实力与前四校差距明显']},
+    verdict:'再生医学是UCLA表现最突出的方向之一（9.24），Broad干细胞中心+Cedars-Sinai临床通道使其产业连接（9.3）全场最高。IC第2（9.01），欧洲组织工程+医疗器械转化是特色。UCSD第3（8.87），治安最佳但临床资源弱于前两者。',
+  },
+};
+
+const SUMMARY_DATA = [
+  {dir:'分子与细胞生物学', r1:'UCSD', s1:'9.34', r2:'Imperial', s2:'8.89', note:'UCSD科研+学术双25%均衡领先', hku:'亚太/内地就业桥梁'},
+  {dir:'神经科学',          r1:'UCSD', s1:'9.23', r2:'UCLA',     s2:'9.11', note:'UCSD基础科研胜，UCLA临床转化强', hku:'五校最弱，不推荐'},
+  {dir:'生物信息学',        r1:'UCSD', s1:'9.48', r2:'UCB',      s2:'9.17', note:'UCSD优势最悬殊的方向', hku:'内地基因产业特殊优势'},
+  {dir:'合成生物学',        r1:'UCB',  s1:'9.35', r2:'Imperial', s2:'9.07', note:'UCB唯一大幅领先的方向', hku:'内地合成生物产业连接'},
+  {dir:'生物化学',          r1:'UCSD', s1:'9.17', r2:'Imperial', s2:'8.98', note:'Scripps结构生化核心优势', hku:'表现较弱'},
+  {dir:'免疫学',            r1:'UCLA', s1:'9.23', r2:'UCSD',     s2:'9.04', note:'UCLA癌症免疫治疗顶尖', hku:'新冠病毒学亮点'},
+  {dir:'遗传学与基因组学',  r1:'UCSD', s1:'9.46', r2:'UCB',      s2:'8.86', note:'UCSD最强势方向，UCB第2', hku:'内地基因检测产业加分'},
+  {dir:'微生物学',          r1:'UCSD', s1:'8.89', r2:'Imperial', s2:'8.87', note:'两者差距仅0.02，几乎并列', hku:'病毒学相对亮点'},
+  {dir:'再生医学',          r1:'UCLA', s1:'9.10', r2:'Imperial', s2:'9.04', note:'UCLA干细胞中心+临床通道领先', hku:'亚太干细胞新兴'},
+];
+
+function calcScore(scores) {
+  return scores.reduce((s,v,i)=>s+v*W[i],0).toFixed(2);
+}
+
+function renderPanel(key) {
+  const m = MAJORS[key];
+  const scored = SCHOOLS.map(s=>({
+    ...s,
+    score: parseFloat(calcScore(m.scores[s.n])),
+    raw: m.scores[s.n]
+  })).sort((a,b)=>b.score-a.score);
+
+  const tagHtml = m.tags.map(t=>`<span class="panel-tag">${t}</span>`).join('');
+
+  const rankSummary = scored.map((s,i)=>`
+    <div class="prs-item">
+      <span class="prs-num">${i+1}</span>
+      <span class="prs-name">${s.n}</span>
+      <span class="prs-score">${s.score}</span>
+    </div>`).join('');
+
+  const cards = scored.map((s,ri)=>{
+    const cls = ri===0?'sc-card rank1':ri===1?'sc-card rank2':'sc-card';
+    const rnkTxt = ['第1名','第2名','第3名','第4名','第5名'][ri];
+    const rnkStyle = ri===0?`background:${s.lc};color:${s.dc}`:ri===1?`background:${s.lc};color:${s.dc}`:`background:#f3f4f6;color:#6b7280`;
+
+    const dims = DIMS.map((d,di)=>`
+      <div class="dim">
+        <div class="dim-row">
+          <span>${d}</span>
+          <span><span class="dim-raw">${s.raw[di]}</span> <span class="dim-contrib">×${Math.round(W[di]*100)}%=+${(s.raw[di]*W[di]).toFixed(2)}</span></span>
+        </div>
+        <div class="bar-bg"><div class="bar-fill" style="width:${s.raw[di]*10}%;background:${DIM_COLORS[di]}"></div></div>
+      </div>`).join('');
+
+    const prosHtml = (m.pros[s.n]||[]).map(p=>`<div class="pc-item"><span class="pc-sym pro-c">+</span><span class="pro-c">${p}</span></div>`).join('');
+    const consHtml = (m.cons[s.n]||[]).map(c=>`<div class="pc-item"><span class="pc-sym con-c">−</span><span class="con-c">${c}</span></div>`).join('');
+
+    return `
+    <div class="${cls}">
+      <span class="sc-rank" style="${rnkStyle}">${rnkTxt}</span>
+      <div class="sc-name">${s.n}</div>
+      <div class="sc-loc">${s.l}</div>
+      <div class="sc-total" style="background:${s.lc}">
+        <div class="sc-score" style="color:${s.c}">${s.score}</div>
+        <div class="sc-score-lbl">加权总分 / 10</div>
+      </div>
+      ${dims}
+      <hr class="sc-divider">
+      ${prosHtml}${consHtml}
+      <span class="sf-pill ${s.sf}">${s.sfl}</span>
+    </div>`;
+  }).join('');
+
+  const ecoColors = {UCSD:'#5b4fcf',UCB:'#2563b8',Imperial:'#0d7a5c',UCLA:'#9a6210',HKU:'#4b5563'};
+  const ecoCards = scored.map(s => {
+    const eco = s.eco;
+    const c = ecoColors[s.n];
+    const researchItems = eco.research.map(r=>`<li>${r}</li>`).join('');
+    const industryItems = eco.industry.map(i=>`<li>${i}</li>`).join('');
+    return `
+    <div class="eco-card">
+      <div class="eco-card-hdr" style="background:${c}">${s.n} · ${s.l}</div>
+      <div class="eco-card-body">
+        <div class="eco-sub" style="color:${c}">核心科研机构</div>
+        <ul class="eco-list" style="--ec:${c}">${researchItems}</ul>
+        <div class="eco-sub" style="color:${c};margin-top:10px">产业生态</div>
+        <ul class="eco-list">${industryItems}</ul>
+        <div class="eco-city">${eco.city}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  return `
+      <div>
+        <div class="panel-title">${m.label}</div>
+        <div class="panel-tags">${tagHtml}</div>
+        <p class="panel-intro">${m.intro}</p>
+      </div>
+      <div class="panel-rank-summary">
+        <div class="prs-label">综合排名</div>
+        ${rankSummary}
+      </div>
+    </div>
+    <div class="school-grid">${cards}</div>
+    <div class="verdict">
+      <div class="verdict-title">选校结论 · ${m.label}</div>
+      <div class="verdict-body">${m.verdict}</div>
+    </div>
+    <div class="eco-section">
+      <div class="eco-title">五校科研与产业生态</div>
+      <div class="eco-grid">${ecoCards}</div>
+    </div>
+  </div>`;
+}
+
+function sw(key, el) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('panel-area').innerHTML = renderPanel(key);
+}
+
+// Init
+document.getElementById('panel-area').innerHTML = renderPanel('mol');
+
+// Summary table
+const tbody = document.getElementById('summary-tbody');
+SUMMARY_DATA.forEach(row => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `
+    <td style="font-weight:600;color:#1a2744">${row.dir}</td>
+    <td class="top1">${row.r1}</td>
+    <td style="font-family:'DM Mono',monospace;color:#3730a3;font-weight:700">${row.s1}</td>
+    <td class="top2">${row.r2}</td>
+    <td style="font-family:'DM Mono',monospace;color:#1d4ed8">${row.s2}</td>
+    <td>${row.note}</td>
+    <td style="color:#6b7280;font-size:11.5px">${row.hku}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
